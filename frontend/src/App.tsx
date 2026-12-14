@@ -36,7 +36,7 @@ const handleProcessCsv = async (file: File) => {
     formData.append("file", file);
 
     const response = await fetch(
-      "api/predict_file",
+      "https://customer-prediction-churn.onrender.com/predict_file",
       {
         method: "POST",
         body: formData,

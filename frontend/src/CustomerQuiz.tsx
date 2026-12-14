@@ -42,7 +42,7 @@ type PredictionResult = {
   message: string;
 };
 
-const PREDICT_URL = "/api/predict";
+const PREDICT_URL = "https://customer-prediction-churn.onrender.com/predict";
 
 const initialForm: QuizForm = {
   CreditScore: "",
