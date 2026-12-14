@@ -19,6 +19,7 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
+
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -27,7 +28,7 @@ app.add_middleware(
 
 @app.get("/")
 def health() -> dict[str, str]:
-    return {"status": "ok"}
+    return {"status": "Fine"}
 
 
 @app.post("/predict")
@@ -75,8 +76,9 @@ async def predict_file(file: UploadFile = File(...)):
         }
     )
 def main():
+    port = int(os.getenv("PORT") or 8000)
     uvicorn.run(
             "api.api:app",
             host="0.0.0.0",
-            port=8000
+            port=port
         )
