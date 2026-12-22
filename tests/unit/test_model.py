@@ -304,4 +304,5 @@ def test_fit_again_replaces_previous_trees(simple_data):
     # Calling fit again should not append another
     # 2 trees to the existing ensemble.
     assert len(model.DecisionTrees) == 2
+    algo
 '''
