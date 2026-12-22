@@ -336,6 +336,6 @@ Current phase:
 - [x] Docker
 - [x] Test BackEnd
 - [x] Test FrontEnd
+- [x] Deployment
 - [ ] 🚧 CI/CD (In Progress)
 - [ ] Explainable Artificial Intelligence (SHAP)
-- [ ] Deployment

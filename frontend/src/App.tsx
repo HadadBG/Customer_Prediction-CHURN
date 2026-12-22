@@ -383,7 +383,7 @@ const handleProcessCsv = async (file: File) => {
 
                     <div className="drop-copy">
                       <span className="drop-title">
-                        Drag & drop your CSV
+                        Drag & drop your files
                       </span>
                       <span className="drop-subtitle">
                         or browse files from your computer
