@@ -325,7 +325,7 @@ const handleProcessCsv = async (file: File) => {
                   <h3>Analyze a customer list</h3>
                   <p>
   Upload a CSV dataset to generate churn predictions
-  for multiple customers in a single operation.
+  for multiple customers in a single operation
 </p>
 
 <a
@@ -383,7 +383,7 @@ const handleProcessCsv = async (file: File) => {
 
                     <div className="drop-copy">
                       <span className="drop-title">
-                        Drag & drop your files
+                        Drag & drop your CSV
                       </span>
                       <span className="drop-subtitle">
                         or browse files from your computer
