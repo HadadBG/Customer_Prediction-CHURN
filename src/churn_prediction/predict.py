@@ -5,7 +5,7 @@ import joblib
 import pandas as pd
 
 ARTIFACTS_PATH="artifacts/churn_model.joblib"
-THRESHOLD = 0.41
+THRESHOLD = 0.42
 from .preprocessing import validate_test_data,clean_data
 order_dict = {
 
