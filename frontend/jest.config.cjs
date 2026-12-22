@@ -38,8 +38,7 @@ coveragePathIgnorePatterns: [
 ],
    coverageReporters: [
   "text",
-  "lcov",
-  "json-summary"
+  "lcov"
 ],
 
     // Quality Gate: minimum 80%

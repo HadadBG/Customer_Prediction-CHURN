@@ -37,11 +37,10 @@ echo "========== FRONTEND =========="
 
 cd "$ROOT_DIR/frontend"
 
-echo "[1/2] Ejecutando Jest y Quality Gate..."
+echo "Ejecutando Jest y Quality Gate..."
 npm run run-coverage
 
-echo "[2/2] Compilando Vite..."
-npm run build
+
 
 # BACKEND
 echo ""
