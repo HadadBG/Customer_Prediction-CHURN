@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+
+set -Eeuo pipefail
+
+ROOT_DIR="$(git rev-parse --show-toplevel)"
+
+cd "$ROOT_DIR"
+
+# Ejecutar únicamente cuando se vaya a actualizar main
+PUSHING_MAIN=false
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+    if [[ "$remote_ref" == "refs/heads/main" ]]; then
+        PUSHING_MAIN=true
+    fi
+done
+
+if [[ "$PUSHING_MAIN" != "true" ]]; then
+    echo "No se está actualizando main. Se omiten las validaciones."
+    exit 0
+fi
+
+echo "======================================"
+echo "       PRE-PUSH QUALITY GATE"
+echo "======================================"
+
+# Evitar validar código que no corresponde al commit
+if [[ -n "$(git status --porcelain)" ]]; then
+    echo "ERROR: Hay cambios sin commit."
+    echo "Realiza el commit antes de hacer push."
+    exit 1
+fi
+
+# FRONTEND
+echo ""
+echo "========== FRONTEND =========="
+
+cd "$ROOT_DIR/frontend"
+
+echo "[1/2] Ejecutando Jest y Quality Gate..."
+npm run run-coverage
+
+echo "[2/2] Compilando Vite..."
+npm run build
+
+# BACKEND
+echo ""
+echo "========== BACKEND =========="
+
+cd "$ROOT_DIR"
+
+echo "[1/2] Sincronizando dependencias..."
+uv sync --locked
+
+echo "[2/2] Ejecutando Pytest y Quality Gate..."
+uv run run-coverage
+
+echo ""
+echo "======================================"
+echo " QUALITY GATE APROBADO"
+echo " Push autorizado."
+echo "======================================"
+
+exit 0
