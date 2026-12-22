@@ -58,7 +58,7 @@ def main():
     print("Model Trained Succesfull")
     prediction= model.predict(X_test)
     #default_threshold=0.41
-    default_threshold=0.5
+    #default_threshold=0.5
     
     prediction_binary = (prediction >= default_threshold).astype(int)
     print(f"f1_score:{f1_score(y_test,prediction_binary)}")
