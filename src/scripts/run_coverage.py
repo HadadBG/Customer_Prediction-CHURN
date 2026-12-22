@@ -7,7 +7,7 @@ def main():
         sys.executable,
         "-m",
         "pytest",
-        "--cov=src",
+        "--cov",
         "--cov-report=term-missing"
     ]
 

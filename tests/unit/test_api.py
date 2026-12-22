@@ -1,4 +1,5 @@
 
+
 import pytest
 from fastapi.testclient import TestClient
 from unittest.mock import Mock
@@ -19,7 +20,7 @@ def test_health_returns_ok(client):
     response = client.get("/")
 
     assert response.status_code == 200
-    assert response.json() == {"status": "ok"}
+    assert response.json() == {"status": "Fine"}
 
 
 # --------------------------------------------------

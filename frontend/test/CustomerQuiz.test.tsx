@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import "@testing-library/jest-dom";
 
@@ -219,7 +219,7 @@ describe("CustomerQuiz", () => {
     };
 
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(fetchMock).toHaveBeenCalledWith("/api/predict", {
+    expect(fetchMock).toHaveBeenCalledWith("https://customer-prediction-churn.onrender.com/predict", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(expectedPayload),
@@ -390,5 +390,71 @@ describe("CustomerQuiz", () => {
     expect(screen.queryByRole("heading", { name: "Churn predicted" })).not.toBeInTheDocument();
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
+
+  it("revalidates the complete form on submit and identifies the first invalid step", async () => {
+    const user = userEvent.setup();
+    const { container } = renderQuiz();
+
+    await fillStepOne(user);
+    await user.click(screen.getByRole("button", { name: /continue/i }));
+
+    expect(screen.getByText("STEP 2 OF 3")).toBeInTheDocument();
+
+    const form = container.querySelector("form");
+    expect(form).not.toBeNull();
+    fireEvent.submit(form!);
+
+    // Step 2 is the first step with missing data. The third step is also
+    // invalid, but it must not be selected as the first invalid step.
+    expect(screen.getByText("STEP 2 OF 3")).toBeInTheDocument();
+    expect(screen.getAllByText("This field is required.")).toHaveLength(5);
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ["1e309", "Enter a valid number."],
+    ["-1", "Enter a value from 0 to 300000."],
+    ["300001", "Enter a value from 0 to 300000."],
+  ])(
+    "rejects an invalid Balance value (%s) during full-form submission",
+    async (value: string, expectedError: string) => {
+      const user = userEvent.setup();
+      const { container } = renderQuiz();
+
+      await fillStepOne(user);
+      await user.click(screen.getByRole("button", { name: /continue/i }));
+
+      const balance = screen.getByLabelText("Balance") as HTMLInputElement;
+      // A number input may sanitize 1e309 in the DOM; switch to text only
+      // for this test so the component receives the overflow value.
+      if (value === "1e309") balance.type = "text";
+      fireEvent.change(balance, { target: { value } });
+     
+
+      const form = container.querySelector("form");
+      expect(form).not.toBeNull();
+      fireEvent.submit(form!);
+
+      expect(screen.getByText("STEP 2 OF 3")).toBeInTheDocument();
+      expect(screen.getByText(expectedError)).toBeInTheDocument();
+      expect(fetchMock).not.toHaveBeenCalled();
+    },
+  );
+
+  it("detects a fractional integer field while locating the first invalid step", async () => {
+    const user = userEvent.setup();
+    const { container } = renderQuiz();
+
+    await fillStepOne(user, { age: "35.5" });
+
+    const form = container.querySelector("form");
+    expect(form).not.toBeNull();
+    fireEvent.submit(form!);
+
+    expect(screen.getByText("STEP 1 OF 3")).toBeInTheDocument();
+    expect(screen.getByText("Enter a whole number.")).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
 });
 

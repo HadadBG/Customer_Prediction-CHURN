@@ -1,3 +1,4 @@
+
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "../src/App";
@@ -272,7 +273,7 @@ describe("App", () => {
 
       await waitFor(() => {
         expect(mockFetch()).toHaveBeenCalledWith(
-          "api/predict_file",
+          "https://customer-prediction-churn.onrender.com/predict_file",
           expect.objectContaining({ method: "POST", body: expect.any(FormData) }),
         );
         expect(window.URL.createObjectURL).toHaveBeenCalledWith(blob);
