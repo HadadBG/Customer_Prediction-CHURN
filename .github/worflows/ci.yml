@@ -37,7 +37,7 @@ jobs:
         run: npm ci
 
       - name: Run Jest tests
-        run: npm test -- --runInBand
+        run: npm run run-coverage
 
       - name: Build Vite
         run: npm run build
